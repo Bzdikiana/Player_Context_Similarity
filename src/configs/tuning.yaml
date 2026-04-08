@@ -1,0 +1,78 @@
+# Hyperparameter Tuning Configuration
+# Used by src/training/gnn_tuning.py
+
+# Search strategy: "grid", "random", or "bayesian" (requires optuna)
+strategy: "random"
+
+# Budget
+n_trials: 20
+max_epochs_per_trial: 3
+steps_per_epoch: 50
+
+# Early stopping within each trial
+patience: 2
+min_delta: 1.0e-4
+
+# Metric to optimise and direction
+metric: "val_loss"        # "val_loss", "contrastive_loss", "sim_gap", "action_accuracy"
+direction: "min"          # "min" or "max"
+
+# Reproducibility
+seed: 42
+
+# Where to persist trial results
+results_dir: "tuning_results"
+
+# Search space
+# Each entry defines one hyperparameter axis.
+# param_type: categorical | float | int | log_float | log_int
+# For categorical: provide "choices". For numeric: provide "low" and "high".
+# n_grid is only used when strategy=grid.
+search_space:
+  - name: "learning_rate"
+    param_type: "log_float"
+    low: 1.0e-5
+    high: 1.0e-3
+
+  - name: "temperature"
+    param_type: "float"
+    low: 0.03
+    high: 0.20
+
+  - name: "batch_size"
+    param_type: "categorical"
+    choices: [16, 32, 64]
+
+  - name: "uniformity_weight"
+    param_type: "float"
+    low: 0.0
+    high: 0.5
+
+  - name: "gamestate_loss_weight"
+    param_type: "float"
+    low: 0.0
+    high: 0.3
+
+  - name: "dropout"
+    param_type: "float"
+    low: 0.0
+    high: 0.3
+
+  - name: "n_temporal_layers"
+    param_type: "int"
+    low: 1
+    high: 4
+
+  - name: "n_heads"
+    param_type: "categorical"
+    choices: [2, 4, 8]
+
+  - name: "gradient_clip"
+    param_type: "float"
+    low: 0.5
+    high: 2.0
+
+  - name: "weight_decay"
+    param_type: "log_float"
+    low: 1.0e-6
+    high: 1.0e-2
